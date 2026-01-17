@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎉 Gimtadienio žaidimas Alicijai 🎉</title>
+  <style>
+    body { font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif; background: linear-gradient(135deg, #ffddf4, #cce7ff, #fff5cc); margin: 0; padding: 0; text-align: center; overflow-x: hidden; }
+    .container { max-width: 800px; margin: auto; padding: 50px 20px; }
+    h1 { color: #ff4da6; font-size: 3em; margin-bottom: 30px; }
+    h2 { color: #6a5acd; margin-top: 30px; }
+    p { font-size: 1.3em; line-height: 2em; margin: 20px 0; }
+    .card { background: white; border-radius: 25px; padding: 50px; margin: 30px 0; box-shadow: 0 8px 25px rgba(0,0,0,0.2); position: relative; animation: floatIn 0.8s ease; }
+    @keyframes floatIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .progress { font-size: 1.2em; color: #ff4da6; margin-bottom: 20px; font-weight: bold; }
+    button { background: linear-gradient(135deg, #ffcc00, #ff9f1c); border: none; border-radius: 25px; padding: 20px 35px; font-size: 1.3em; margin: 15px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 6px 12px rgba(0,0,0,0.3); }
+    button:hover { transform: scale(1.2) rotate(-2deg); box-shadow: 0 10px 20px rgba(0,0,0,0.35); }
+    .hidden { display: none; }
+    .celebrate { animation: celebratePulse 0.7s ease; }
+    @keyframes celebratePulse { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .confetti { position: fixed; top: -50px; left: 0; width: 100%; height: 100%; pointer-events: none; font-size: 2.5rem; animation: fall 1.5s linear; text-align: center; }
+    @keyframes fall { from { transform: translateY(-100px) rotate(0deg); opacity: 1; } to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+    .balloon { position: fixed; bottom: -100px; font-size: 3rem; animation: floatUp 8s linear infinite; opacity: 0.9; }
+    @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-120vh); } }
+    .final-text p { margin: 15px 0; line-height: 2.2em; font-size: 1.4em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="intro" class="card">
+      <h1>Labas, Alicija! 💖</h1>
+      <p>Tave su <strong>8-uoju gimtadieniu</strong> sveikina tavo patys šauniausi, linksmiausi ir mylintys krikšto tėvai Ieva ir Marius! 🥳</p>
+      <p>Linkime tau kalnų juoko, jūros saldumynų, begalės nuotykių, stebuklingų svajonių ir kad kiekviena diena būtų pilna spalvų, draugų, šypsenų ir mažų stebuklų ✨</p>
+      <p>Būk smalsi kaip katytė 🐱, drąsi kaip superherojė 🦸‍♀️ ir linksma kaip tikra gimtadienio žvaigždė ⭐</p>
+      <h2>🎈 GIMTADIENIO ŽAIDIMAS ALICIJAI 🎈</h2>
+      <p>Su tavimi, Alicija, norime pažaisti ypatingą gimtadienio žaidimą! 🎉</p>
+      <p>📌 <strong>Žaidimo taisyklės:</strong><br>
+      Tau reikės atsakyti į 10 linksmų klausimų.<br>
+      Jei atsakysi teisingai į visus klausimus – galėsi išsirinkti savo norimą prizą – staigmeną! 🎁<br>
+      Nebijok suklysti! Jei koks atsakymas bus neteisingas, žaidimas prasidės iš naujo 😊<br>
+      Svarbiausia – gera nuotaika, šypsena ir drąsa! Mes tavimi tikime ir žinome – tau tikrai pavyks! 💪💖</p>
+      <button id="startBtn">🚀 PRADĖTI ŽAIDIMĄ!</button>
+    </div>
+
+    <div id="question" class="card hidden">
+      <div id="progress" class="progress"></div>
+      <h2 id="questionText"></h2>
+      <div id="answers"></div>
+    </div>
+
+    <div id="finalPrize" class="card hidden final-text">
+      <h1>🎉🎉🎉 VALIO, VALIO, VALIO, VALIO! 🎉🎉🎉</h1>
+      <p>Alicija, tu esi tikra šaunuolė! 🏆</p>
+      <p>Tu įveikei visas viktorinos užduotis, atsakei į klausimus, įveikei kvailus ir juokingus iššūkius, ir užsitarnavai mūsų didžiausią pagarbą ir šypsenas 😄💖</p>
+      <p>Tavo krikšto tėveliai Ieva ir Marius dar kartą nori tave pasveikinti su 8-uoju gimtadieniu! 🥳</p>
+      <p>Mes linkime tau:<br>
+      - Begalės juoko ir linksmybių su draugais 🎈<br>
+      - Nepamirštamų nuotykių lauke ir namuose 🏞️<br>
+      - Stebuklingų atradimų kiekvieną dieną ✨<br>
+      - Kantrybės ir sėkmės mokykloje bei visose užklasinėse veiklose 📚<br>
+      Ir žinok, Alicija, mes labai didžiuojamės tavimi! ❤️</p>
+      <p>Tavo šypsena gali nušviesti visą kambarį 🌟, tavo juokas – net kaimynų šunis prajuokina 🐶😂, o tavo smalsumas gali nuvesti į pačius stebuklingiausius nuotykius!</p>
+      <p>Mes tave labai mylime ir negalime sulaukti, kada vėl galėsime tave apkabinti! 🤗</p>
+      <p><strong>Išsirink savo prizą:</strong></p>
+      <button onclick="showPrize('DIDŽIULIS LEGO')">1) DIDŽIULIS LEGO</button>
+      <button onclick="showPrize('DOVANŲ KUPONAS ZALANDO')">2) DOVANŲ KUPONAS 'ZALANDO'</button>
+      <div id="prizeMessage" style="margin-top:30px; font-size:1.5em; color:#ff4da6;"></div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { text: 'Kokia yra kūmino Mariaus mylimiausia krepšinio komanda?', answers:[{text:'Kauno „Žalgiris“', correct:true},{text:'Vilniaus „Rytas"', correct:false},{text:'Maskvos CSKA', correct:false},{text:'„Uppsala Basket"', correct:false}]},
+      { text: 'Kuris iš tavo krikšto tėvų yra pats pačiausias? 🥰', answers:[{text:'Krikšto mama Ieva', correct:false},{text:'Krikšto tėtis Marius', correct:false},{text:'Abu – super faini! ⭐', correct:true},{text:'Abu nuobodūs', correct:false}]},
+      { text: 'Kodėl viščiukas perėjo kelią?', answers:[{text:'Nes buvo smalsus', correct:false},{text:'Nes pametė savo batus', correct:false},{text:'Nes ėjo į parduotuvę apsipirkti', correct:false},{text:'Nes norėjo ateiti į Alicijos gimtadienį 🎉', correct:true}]},
+      { text: 'Koks yra krikšto tėvų namuose gyvenančio šuniuko vardas?', answers:[{text:'Maya', correct:true},{text:'Marta', correct:false},{text:'Mella', correct:false},{text:'Bella', correct:false}]},
+      { text: 'Kiek dienų Alicija jau džiugina visą pasaulį?', answers:[{text:'1999 dienas', correct:false},{text:'3752 dienas', correct:false},{text:'92 dienas', correct:false},{text:'2922 dienas', correct:true}]},
+      { text: 'Krepšinio aikštelėje – kiek taškų yra vertas metimas nuo baudų linijos?', answers:[{text:'2 taškai', correct:false},{text:'1 taškas', correct:true},{text:'3 taškai', correct:false},{text:'Kiek duoda, tiek gerai 😄', correct:false}]},
+      { text: 'Kelis metus vaikus džiugina ir pasaulį iš proto veda – mielas, bet šiek tiek šiurpus padarėlis, kuris dažniausiai turi dideles akis, aštrius dantukus ir mėgsta kabėti ant rankinės ar kuprinės. Kas tai?', answers:[{text:'Badudu', correct:false},{text:'Koldūnu', correct:false},{text:'Labubu', correct:true},{text:'Monsteruku', correct:false}]},
+      { text: 'Koks stebuklas įvyko 2018 metų sausio 20 dieną?', answers:[{text:'Tėtis ėjo į „ICA“ nusipirkti pieno 😄', correct:false},{text:'Uppsaloje pirmą kartą pradėjo snigti', correct:false},{text:'Švedijos vėliava buvo pakeista vaivorykštės spalvomis', correct:false},{text:'GIMĖ ALICIJA!', correct:true}]},
+      { text: 'Koks yra pagrindinės animacinio filmuko „Frozen" herojės vardas?', answers:[{text:'Elsa', correct:true},{text:'Anna', correct:false},{text:'Olaf', correct:false},{text:'Kristoff', correct:false}]},
+      { text: 'FINALINIS KLAUSIMAS! Visų patys geriausi, fainiausi ir šilčiausi vaikai savo gimtadienio proga gauna ką?', answers:[{text:'Kalną brokolių 🥦', correct:false},{text:'Namų darbų sąsiuvinį 📚', correct:false},{text:'Dovanų 🎁', correct:true},{text:'Žadintuvą ankstyvam rytui ⏰', correct:false}]}
+    ];
+
+    let current = 0;
+    const startBtn = document.getElementById('startBtn');
+    const questionDiv = document.getElementById('question');
+    const finalDiv = document.getElementById('finalPrize');
+
+    const correctSound = new Audio('https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg');
+    const wrongSound = new Audio('https://actions.google.com/sounds/v1/cartoon/boing.ogg');
+    const bgMusic = new Audio('https://actions.google.com/sounds/v1/ambiences/birthday_song.ogg');
+    bgMusic.loop = true;
+    bgMusic.volume = 0.3;
+
+    startBtn.addEventListener('click', () => {
+      document.getElementById('intro').classList.add('hidden');
+      questionDiv.classList.remove('hidden');
+      bgMusic.play().catch(()=>{});
+      showQuestion();
+    });
+
+    function showQuestion() {
+      if(current >= questions.length) return;
+      const q = questions[current];
+      document.getElementById('questionText').innerText = q.text;
+      document.getElementById('progress').innerText = `Klausimas ${current + 1} iš ${questions.length}`;
+      const answersDiv = document.getElementById('answers');
+      answersDiv.innerHTML = '';
+      q.answers.forEach(a => {
+        const btn = document.createElement('button');
+        btn.innerText = a.text;
+        btn.addEventListener('click', ()=> selectAnswer(a.correct));
+        answersDiv.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(correct){
+      document.querySelectorAll('#answers button').forEach(b=>b.disabled=true);
+      if(correct){
+        correctSound.currentTime=0;
+        correctSound.play().catch(err=>console.log('Negalima paleisti teisingo garso:', err));
+        crazyCelebrate();
+        current++;
+        if(current<questions.length){ setTimeout(showQuestion,1000); }
+        else { setTimeout(()=>{
+          questionDiv.classList.add('hidden');
+          finalDiv.classList.remove('hidden');
+          crazyCelebrate();
+        },1200); }
+      } else {
+        wrongSound.currentTime=0;
+        wrongSound.play().catch(err=>console.log('Negalima paleisti neteisingo garso:', err));
+        setTimeout(()=>{
+          alert('😢 Neteisingas atsakymas! Pradedame iš naujo 😊');
+          current=0;
+          questionDiv.classList.add('hidden');
+          document.getElementById('intro').classList.remove('hidden');
+        },800);
+      }
+    }
+
+    function showPrize(prize){
+      document.getElementById('prizeMessage').innerHTML = `🎉🎉🎉 VALIO, VALIO, VALIO, VALIO! 🎉🎉🎉<br>Tavo pasirinktas prizas: ${prize}! 🌟`;
+      crazyCelebrate();
+    }
+
+    function crazyCelebrate(){
+      for(let i=0;i<12;i++){
+        const confetti = document.createElement('div');
+        confetti.className='confetti';
+        confetti.innerText=['🎉','🎊','✨','🎈','🎺'][Math.floor(Math.random()*5)];
+        confetti.style.fontSize=(20+Math.random()*40)+'px';
+        confetti.style.left=Math.random()*100+'%';
+        document.body.appendChild(confetti);
+        setTimeout(()=>confetti.remove(),2500);
+      }
+      for(let i=0;i<7;i++) spawnBalloons();
+      questionDiv.classList.add('celebrate');
+      finalDiv.classList.add('celebrate');
+      setTimeout(()=>{ questionDiv.classList.remove('celebrate'); finalDiv.classList.remove('celebrate'); },800);
+    }
+
+    function spawnBalloons(){
+      const emojis=['🎈','🎉','🎁','🌈','🦄','🍭','🍬'];
+      const balloon=document.createElement('div');
+      balloon.className='balloon';
+      balloon.style.left=Math.random()*90+'%';
+      balloon.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+      document.body.appendChild(balloon);
+      setTimeout(()=>balloon.remove(),9000);
+    }
+  </script>
+</body>
+</html>
